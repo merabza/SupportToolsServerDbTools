@@ -16,7 +16,7 @@ partial class SupportToolsServerDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261118140744_Initial";
+    public override string LastMigrationId => "20261122162845_AddServerIsDecommissioned";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -955,6 +955,9 @@ partial class SupportToolsServerDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("FilesUsersGroupName")
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
+
+                b.Property<bool>("IsDecommissioned")
+                    .HasColumnType("bit");
 
                 b.Property<string>("Name")
                     .IsRequired()
