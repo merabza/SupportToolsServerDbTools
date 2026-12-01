@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace SupportToolsServerDbTools.DbMigration.Migrations;
 
 /// <inheritdoc />
-public partial class _20261118140744_Initial : Migration
+public partial class _20261201121824_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -272,6 +272,7 @@ public partial class _20261118140744_Initial : Migration
                 RuntimeId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 ServerSideDownloadFolder = table.Column<string>(type: "nvarchar(260)", maxLength: 260, nullable: true),
                 ServerSideDeployFolder = table.Column<string>(type: "nvarchar(260)", maxLength: 260, nullable: true),
+                IsDecommissioned = table.Column<bool>(type: "bit", nullable: false),
                 Version = table.Column<int>(type: "int", nullable: false, defaultValue: 1)
             },
             constraints: table =>

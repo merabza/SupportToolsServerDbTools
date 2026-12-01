@@ -12,8 +12,8 @@ using SupportToolsServerDbPart.Db;
 namespace SupportToolsServerDbTools.DbMigration.Migrations;
 
 [DbContext(typeof(SupportToolsServerDbContext))]
-[Migration("20261122162845_AddServerIsDecommissioned")]
-partial class _20261122162845_AddServerIsDecommissioned
+[Migration("20261201121824_Initial")]
+partial class _20261201121824_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
