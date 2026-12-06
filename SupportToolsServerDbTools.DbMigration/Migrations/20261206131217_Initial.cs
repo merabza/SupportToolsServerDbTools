@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace SupportToolsServerDbTools.DbMigration.Migrations;
 
 /// <inheritdoc />
-public partial class _20261201121824_Initial : Migration
+public partial class _20261206131217_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -113,6 +113,20 @@ public partial class _20261201121824_Initial : Migration
             constraints: table =>
             {
                 table.PrimaryKey("PK_NpmPackages", x => x.Id);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "ProjectModelTemplates",
+            columns: table => new
+            {
+                Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                Content = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                Version = table.Column<int>(type: "int", nullable: false, defaultValue: 1)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_ProjectModelTemplates", x => x.Id);
             });
 
         migrationBuilder.CreateTable(
@@ -745,6 +759,7 @@ public partial class _20261201121824_Initial : Migration
                 ServiceUserName = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: true),
                 OpenPort = table.Column<bool>(type: "bit", nullable: false),
                 SpaEnvMode = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                HtmlDeployFolder = table.Column<string>(type: "nvarchar(260)", maxLength: 260, nullable: true),
                 CurrentDatabaseParameters_DbConnectionId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 CurrentDatabaseParameters_DatabaseRecoveryModel = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
                 CurrentDatabaseParameters_DbServerFoldersSetName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
@@ -1052,6 +1067,12 @@ public partial class _20261201121824_Initial : Migration
             unique: true);
 
         migrationBuilder.CreateIndex(
+            name: "IX_ProjectModelTemplates_Name",
+            table: "ProjectModelTemplates",
+            column: "Name",
+            unique: true);
+
+        migrationBuilder.CreateIndex(
             name: "IX_ProjectNpmPackages_NpmPackageId",
             table: "ProjectNpmPackages",
             column: "NpmPackageId");
@@ -1261,6 +1282,9 @@ public partial class _20261201121824_Initial : Migration
 
         migrationBuilder.DropTable(
             name: "ProjectGitRepos");
+
+        migrationBuilder.DropTable(
+            name: "ProjectModelTemplates");
 
         migrationBuilder.DropTable(
             name: "ProjectNpmPackages");

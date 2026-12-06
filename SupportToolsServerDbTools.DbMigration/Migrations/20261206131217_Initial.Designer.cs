@@ -12,8 +12,8 @@ using SupportToolsServerDbPart.Db;
 namespace SupportToolsServerDbTools.DbMigration.Migrations;
 
 [DbContext(typeof(SupportToolsServerDbContext))]
-[Migration("20261203191133_AddServerInfoHtmlDeployFolder")]
-partial class _20261203191133_AddServerInfoHtmlDeployFolder
+[Migration("20261206131217_Initial")]
+partial class _20261206131217_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -433,6 +433,34 @@ partial class _20261203191133_AddServerInfoHtmlDeployFolder
                     .IsUnique();
 
                 b.ToTable("NpmPackages");
+            });
+
+        modelBuilder.Entity("SupportToolsServerCore.Domain.ProjectModelTemplates.ProjectModelTemplate", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Content")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<int>("Version")
+                    .IsConcurrencyToken()
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasDefaultValue(1);
+
+                b.HasKey("Id");
+
+                b.HasIndex("Name")
+                    .IsUnique();
+
+                b.ToTable("ProjectModelTemplates");
             });
 
         modelBuilder.Entity("SupportToolsServerCore.Domain.ProjectTemplates.ProjectTemplate", b =>
