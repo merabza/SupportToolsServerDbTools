@@ -16,7 +16,7 @@ partial class SupportToolsServerDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261203191133_AddServerInfoHtmlDeployFolder";
+    public override string LastMigrationId => "20261206085402_AddProjectModelTemplates";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -435,6 +435,34 @@ partial class SupportToolsServerDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("NpmPackages");
+            });
+
+        modelBuilder.Entity("SupportToolsServerCore.Domain.ProjectModelTemplates.ProjectModelTemplate", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Content")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<int>("Version")
+                    .IsConcurrencyToken()
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasDefaultValue(1);
+
+                b.HasKey("Id");
+
+                b.HasIndex("Name")
+                    .IsUnique();
+
+                b.ToTable("ProjectModelTemplates");
             });
 
         modelBuilder.Entity("SupportToolsServerCore.Domain.ProjectTemplates.ProjectTemplate", b =>
