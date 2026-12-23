@@ -12,15 +12,15 @@ using SupportToolsServerDbPart.Db;
 namespace SupportToolsServerDbTools.DbMigration.Migrations;
 
 [DbContext(typeof(SupportToolsServerDbContext))]
-[Migration("20261206131217_Initial")]
-partial class _20261206131217_Initial
+[Migration("20261223070721_Initial")]
+partial class _20261223070721_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
-            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -567,6 +567,10 @@ partial class _20261206131217_Initial
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
 
+                b.Property<string>("MaintenanceGitName")
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
+
                 b.Property<int>("MajorVersion")
                     .HasColumnType("int");
 
@@ -873,6 +877,10 @@ partial class _20261206131217_Initial
                 b.Property<string>("ServiceUserName")
                     .HasMaxLength(128)
                     .HasColumnType("nvarchar(128)");
+
+                b.Property<string>("SiteDomain")
+                    .HasMaxLength(253)
+                    .HasColumnType("nvarchar(253)");
 
                 b.Property<string>("SpaEnvMode")
                     .HasMaxLength(50)

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace SupportToolsServerDbTools.DbMigration.Migrations;
 
 /// <inheritdoc />
-public partial class _20261206131217_Initial : Migration
+public partial class _20261223070721_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -457,6 +457,7 @@ public partial class _20261206131217_Initial : Migration
                 OldDataConvertorForDataSeeder = table.Column<string>(type: "nvarchar(260)", maxLength: 260, nullable: true),
                 AppSetEnKeysJsonFileName = table.Column<string>(type: "nvarchar(260)", maxLength: 260, nullable: true),
                 PairedDbObjectsResultFileName = table.Column<string>(type: "nvarchar(260)", maxLength: 260, nullable: true),
+                MaintenanceGitName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
                 KeyGuidPart = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                 DevDatabaseParameters_DbConnectionId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 DevDatabaseParameters_DatabaseRecoveryModel = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
@@ -760,6 +761,7 @@ public partial class _20261206131217_Initial : Migration
                 OpenPort = table.Column<bool>(type: "bit", nullable: false),
                 SpaEnvMode = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
                 HtmlDeployFolder = table.Column<string>(type: "nvarchar(260)", maxLength: 260, nullable: true),
+                SiteDomain = table.Column<string>(type: "nvarchar(253)", maxLength: 253, nullable: true),
                 CurrentDatabaseParameters_DbConnectionId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                 CurrentDatabaseParameters_DatabaseRecoveryModel = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
                 CurrentDatabaseParameters_DbServerFoldersSetName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
